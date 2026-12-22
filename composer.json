@@ -90,6 +90,7 @@
       "vendor/bin/phpstan analyse"
     ],
     "test:types": [
+      "@putenv FORK_MEM_PER_PROC=999999999999999",
       "vendor/bin/pest --type-coverage --min=100 --no-cache"
     ],
     "test:unit": [
