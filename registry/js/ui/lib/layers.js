@@ -46,6 +46,9 @@ export function trackLayer(component, property, close) {
     return remove;
 }
 
+// Content of the open modals.
+const modals = new Set();
+
 /**
  * Whether an element is inside a root, following teleported content back to its template.
  */
@@ -58,6 +61,11 @@ const belongsTo = (root, element) => {
 
     return false;
 };
+
+/**
+ * Whether an element is inside an open modal, or in an overlay teleported out of it.
+ */
+export const insideModal = (element) => [...modals].some((modal) => belongsTo(modal, element));
 
 /**
  * Hide everything outside a modal from assistive technology, except overlays
@@ -81,16 +89,27 @@ export function hideOutside(modal) {
 }
 
 /**
- * Hide everything outside a modal for as long as a property is true.
+ * Hide everything outside a modal for as long as a property is true, and let
+ * focus move to the overlays that were teleported out of it.
  *
  * Call it from `init()` and call the returned function from `destroy()`.
  */
 export function trackModal(component, property, modal) {
     let restore = null;
+    let content = null;
 
     const update = (open) => {
         restore?.();
-        restore = open && modal() ? hideOutside(modal()) : null;
+        modals.delete(content);
+
+        content = open ? modal() : null;
+        restore = content ? hideOutside(content) : null;
+
+        if (content) {
+            modals.add(content);
+            // `x-trap` asks this whether an element may have focus.
+            content.contains = (element) => belongsTo(content, element);
+        }
     };
 
     // The content is teleported after `init()`, so wait for it when initially open.
