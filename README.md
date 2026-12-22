@@ -56,7 +56,7 @@ Families use flat kebab-case names (`dialog`, `dialog-trigger`, `dialog-content`
 
 ### Setup
 
-`ui:install` asks for a base color (currently only `neutral`; or pass `--baseColor=neutral`) and writes two files:
+`ui:install` asks for a base color (`neutral`, `zinc`, `stone` or `gray`; or pass e.g. `--baseColor=zinc`) and writes two files:
 
 - `components.json`, which holds the `aliases` paths and any extra registries. It refuses to run when the file already exists unless you pass `--force`.
 - `resources/css/app.css`, the Tailwind v4 entry with the theme variables (light and dark). When the file already exists, you are asked before it is overwritten; without interaction the command stops unless you pass `--force`.

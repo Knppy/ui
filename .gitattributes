@@ -16,7 +16,9 @@
 /AGENTS.md          export-ignore
 /bin                export-ignore
 /demo               export-ignore
-/configure.php      export-ignore
+/registry/js        export-ignore
+/registry/ui        export-ignore
+/registry/registry.json export-ignore
 /package.json       export-ignore
 /package-lock.json  export-ignore
 /vite.config.js     export-ignore

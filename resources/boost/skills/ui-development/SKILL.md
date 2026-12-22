@@ -23,8 +23,8 @@ behavior or styling with custom Blade or Alpine code.
 2. Confirm `knppy/ui` is installed. For initial setup run `composer require knppy/ui`, then `php artisan ui:install`.
    It creates `components.json` (it fails when one exists unless `--force` is given) and writes the Tailwind v4 theme
    to `resources/css/app.css`. It asks before overwriting an existing `app.css`, and fails without interaction unless
-   `--force` is given. Back up existing CSS before using `--force`. The only base color is `neutral`
-   (`--baseColor=neutral`).
+   `--force` is given. Back up existing CSS before using `--force`. Choose a base color with
+   `--baseColor` (`neutral`, `zinc`, `stone` or `gray`).
 3. Check which components exist: look in `resources/views/components/ui` (the `aliases.ui` path in `components.json`).
    Run `php artisan ui:list` to see what the registry offers.
 4. Install missing components with `php artisan ui:add button dialog`. Registry dependencies are installed too, and
