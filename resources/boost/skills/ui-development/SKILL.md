@@ -53,7 +53,7 @@ Static and layout families:
 
 Interactive families (need the Alpine loader):
 
-- `accordion`, `alert-dialog`, `avatar`, `calendar`, `carousel`, `checkbox`, `collapsible`, `combobox`, `command`
+- `accordion`, `alert-dialog`, `avatar`, `calendar`, `carousel`, `chart`, `checkbox`, `collapsible`, `combobox`, `command`
 - `context-menu`, `dialog`, `drawer`, `dropdown-menu`, `hover-card`, `input-group`, `input-otp`, `menubar`
 - `message-scroller`, `navigation-menu`, `popover`, `radio-group`, `resizable`, `scroll-area`, `select`, `sheet`
 - `sidebar`, `slider`, `sonner`, `switch`, `tabs`, `toggle`, `toggle-group`, `tooltip`
@@ -154,6 +154,31 @@ php artisan ui:add dialog button
     </x-ui.select-content>
 </x-ui.select>
 ```
+
+### Chart
+
+Pass the rows as `data` and describe every key in `config` (`label`, and `color` or `theme` with `light` and `dark`). Each
+color is available as `var(--color-<key>)`. Set a height, a minimum height or an aspect ratio on the chart.
+
+```blade
+<x-ui.chart
+    :config="['desktop' => ['label' => 'Desktop', 'color' => 'var(--chart-1)']]"
+    :data="$visitors"
+    aria-label="Visitors per month"
+    class="min-h-[200px] w-full"
+>
+    <x-ui.chart-grid />
+    <x-ui.chart-axis dataKey="month" x-bind:tickFormat="(value) => value.slice(0, 3)" />
+    <x-ui.chart-bar dataKey="desktop" />
+    <x-ui.chart-tooltip />
+    <x-ui.chart-legend />
+</x-ui.chart>
+```
+
+Marks are `chart-bar`, `chart-line`, `chart-area`, `chart-pie` and `chart-radial`. Give bars or areas the same `stackId` to
+stack them, and use `layout="vertical"` with `<x-ui.chart-axis type="y">` for horizontal bars. Callbacks such as
+`tickFormat`, and `formatter` and `labelFormatter` on `chart-tooltip`, are JavaScript functions passed with `x-bind:`.
+Recharts component names and props from shadcn/ui examples do not exist here, and there is no radar chart.
 
 ## Anti-patterns
 

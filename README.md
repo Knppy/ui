@@ -113,6 +113,22 @@ For dark mode, add the `theme` item. It provides `$store.theme`, which remembers
 <button type="button" x-on:click="$store.theme.toggle()">Toggle theme</button>
 ```
 
+### Charts
+
+The `chart` item draws bar, line, area, pie and radial charts with [Unovis](https://unovis.dev), the library shadcn-vue uses. shadcn/ui itself uses Recharts, which needs React. The config, colors, tooltip and legend follow shadcn/ui; the chart parts are Blade components of their own:
+
+```blade
+<x-ui.chart :config="['desktop' => ['label' => 'Desktop', 'color' => 'var(--chart-1)']]" :data="$visitors" class="min-h-[200px] w-full">
+    <x-ui.chart-grid />
+    <x-ui.chart-axis dataKey="month" x-bind:tickFormat="(value) => value.slice(0, 3)" />
+    <x-ui.chart-bar dataKey="desktop" />
+    <x-ui.chart-tooltip />
+    <x-ui.chart-legend />
+</x-ui.chart>
+```
+
+Functions such as `tickFormat`, and `formatter` and `labelFormatter` on `chart-tooltip`, are JavaScript expressions passed with `x-bind:`. Other [Unovis options](https://unovis.dev/docs/intro) can be set with `:options="[...]"` on an axis or a mark. The rows can also come from Alpine with `x-model`. Unovis is only downloaded on pages with a chart.
+
 ### Livewire
 
 When Livewire is on the page, its bundled Alpine instance is used and the loader does not start a second one. Components that expose state through `x-modelable` (for example `dialog`, `select`, `checkbox`, `switch`, `slider`, `tabs`) accept `x-model` and `wire:model`.

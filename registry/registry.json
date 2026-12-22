@@ -329,6 +329,38 @@
       ]
     },
     {
+      "name": "chart",
+      "type": "registry:ui",
+      "title": "Chart",
+      "description": "Beautiful charts. Built using Unovis.",
+      "registryDependencies": [
+        "alpine"
+      ],
+      "dependencies": {
+        "composer": [],
+        "npm": [
+          "@unovis/ts"
+        ]
+      },
+      "files": [
+        "registry/ui/chart/chart.blade.php",
+        "registry/ui/chart/chart-area.blade.php",
+        "registry/ui/chart/chart-axis.blade.php",
+        "registry/ui/chart/chart-bar.blade.php",
+        "registry/ui/chart/chart-center.blade.php",
+        "registry/ui/chart/chart-grid.blade.php",
+        "registry/ui/chart/chart-legend.blade.php",
+        "registry/ui/chart/chart-line.blade.php",
+        "registry/ui/chart/chart-part.blade.php",
+        "registry/ui/chart/chart-pie.blade.php",
+        "registry/ui/chart/chart-radial.blade.php",
+        "registry/ui/chart/chart-style.blade.php",
+        "registry/ui/chart/chart-tooltip.blade.php",
+        "registry/js/ui/chart.js",
+        "registry/js/ui/lib/unovis.js"
+      ]
+    },
+    {
       "name": "checkbox",
       "type": "registry:ui",
       "title": "Checkbox",

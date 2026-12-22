@@ -219,6 +219,21 @@
             }
         },
         {
+            "name": "chart",
+            "type": "registry:ui",
+            "title": "Chart",
+            "description": "Beautiful charts. Built using Unovis.",
+            "registryDependencies": [
+                "alpine"
+            ],
+            "dependencies": {
+                "composer": [],
+                "npm": [
+                    "@unovis/ts"
+                ]
+            }
+        },
+        {
             "name": "checkbox",
             "type": "registry:ui",
             "title": "Checkbox",
