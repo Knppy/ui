@@ -14,7 +14,7 @@ Knppy UI is a robust Shadcn/ui port for Laravel applications. Components are Bla
 
 ## Requirements
 
-- PHP 8.3+ and Laravel 12 or 13
+- PHP 8.3+ and Laravel 12.9+ or 13
 - Tailwind CSS v4 and Vite (the components are styled with Tailwind classes)
 - Node and npm (Alpine.js and its plugins are installed through npm)
 
@@ -93,7 +93,7 @@ A bare name uses `default_registry`; `@namespace/name` picks a registry. Registr
 }
 ```
 
-A registry value is a URL template containing `{name}` or a local directory of `{name}.json` files. Each item is JSON with inline file `content` (shadcn style). Its Composer and npm dependencies must be plain package names with an optional version; options, URLs and paths are rejected. If the remote `@knppy` registry is unavailable, the registry bundled with this package is used instead silently (pass `-v` to `ui:add` to see a notice; disable with `UI_REGISTRY_FALLBACK=false`); other registries never fall back.
+A registry value is a URL template containing `{name}` or a local directory of `{name}.json` files. Each item is JSON with inline file `content` (shadcn style). Its Composer and npm dependencies must be plain package names with an optional version; options, URLs and paths are rejected. `@knppy` is the registry bundled with this package, so its components match the installed version and no request is made. Set `UI_REGISTRY_URL` to use a remote one instead; when that is unavailable, the bundled registry is used silently (pass `-v` to `ui:add` to see a notice; disable with `UI_REGISTRY_FALLBACK=false`). Other registries never fall back.
 
 ### Alpine.js components
 

@@ -138,3 +138,17 @@ it('accepts package names with constraints', function (string $manager, string $
     ['npm', '@alpinejs/focus@^3.0'],
     ['npm', 'alpinejs@latest'],
 ]);
+
+it('uses the bundled registry without a request when no remote is configured', function (array $registries) {
+    config(['ui.registries' => $registries, 'ui.fallback' => false]);
+    Http::fake();
+
+    $registry = app(Registry::class);
+
+    expect($registry->resolve('button')->source)->toBe(RegistrySource::Local)
+        ->and($registry->list())->not->toBeEmpty();
+    Http::assertNothingSent();
+})->with([
+    'package default' => fn () => (require __DIR__.'/../../config/ui.php')['registries'],
+    'only other registries' => fn () => ['@acme' => 'https://acme.test/r/{name}.json'],
+]);
