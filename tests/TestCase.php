@@ -44,5 +44,8 @@ abstract class TestCase extends Orchestra
         }
 
         $app['view']->getFinder()->addLocation($root);
+
+        // The commands are tested against a (faked) remote registry.
+        $app['config']->set('ui.registries', ['@knppy' => 'https://ui.knppy.com/r/{name}.json']);
     }
 }

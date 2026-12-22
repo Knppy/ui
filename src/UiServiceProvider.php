@@ -36,11 +36,15 @@ class UiServiceProvider extends ServiceProvider
 
         $this->app->singleton(Ui::class);
 
-        $this->app->singleton(Registry::class, fn () => new Registry(
-            registries: config('ui.registries', []),
-            default: config('ui.default_registry', '@knppy'),
-            fallbacks: config('ui.fallback', true) ? ['@knppy' => __DIR__.'/../registry/r'] : [],
-        ));
+        $this->app->singleton(Registry::class, function () {
+            $bundled = ['@knppy' => __DIR__.'/../registry/r'];
+
+            return new Registry(
+                registries: [...$bundled, ...array_filter(config('ui.registries', []))],
+                default: config('ui.default_registry', '@knppy'),
+                fallbacks: config('ui.fallback', true) ? $bundled : [],
+            );
+        });
     }
 
     /**

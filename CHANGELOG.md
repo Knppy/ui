@@ -8,7 +8,7 @@
 - Add `ui:add --all` and an interactive component search when no names are given.
 - Add `ui:list` to list the items a registry offers (reads `registry.json`).
 - Add `registry:js` files, the `js` alias and per-component Alpine modules that register themselves through the `alpine` loader.
-- Bundle the registry (`registry/r`) as an offline fallback for `@knppy`; disable with `UI_REGISTRY_FALLBACK=false`.
+- Bundle the registry (`registry/r`) and use it for `@knppy` by default. Set `UI_REGISTRY_URL` to use a remote registry, with the bundled one as fallback (disable with `UI_REGISTRY_FALLBACK=false`).
 - Add `composer registry:build` to regenerate `registry/r` from `registry/`.
 - Remove the `@uiScripts` directive, the `/ui/ui.js` route and the bundled `dist/ui.js`; import the generated `resources/js/ui.js` loader instead.
 - Remove the `ui-lang` publish tag.
@@ -16,6 +16,7 @@
 - Ask before `ui:install` overwrites an existing `app.css` (requires `--force` without interaction), and create `resources/css` when it is missing.
 - Resolve every component before `ui:add` writes files, so a failure leaves the project untouched.
 - Limit `ui:add --overwrite` to the named components; their dependencies are kept.
+- Require Laravel 12.9 or newer (for `Cache::memo()`) and declare the Illuminate, Prompts and simple-cache packages that are used directly.
 - Reject registry items whose Composer or npm dependencies are not plain package names.
 
 ## [0.6.1](https://github.com/knppy/ui/commits/master/compare/0.6.0...0.6.1) - 2026-11-11
