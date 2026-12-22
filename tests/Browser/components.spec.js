@@ -8,7 +8,7 @@ test.describe('dialog', () => {
         const inner = page.getByRole('dialog', { name: 'Inner' });
 
         await page.getByRole('button', { name: 'Open outer' }).click();
-        await expect(outer).toBeVisible();
+        await expect(page.getByRole('button', { name: 'Open inner' })).toBeFocused();
         await page.getByRole('button', { name: 'Open inner' }).click();
         await expect(inner.getByRole('button', { name: 'Close inner' })).toBeFocused();
         await expect(outer).toBeHidden(); // From assistive technology only.

@@ -33,10 +33,10 @@ const drawer = (open = false, direction = 'bottom', dismissible = true) => ({
             trigger.type = 'button';
         }
     },
+    // The focus trap on the content moves focus into the drawer.
     openDrawer(trigger = null) {
         this.trigger = trigger ?? this.trigger;
         this.open = true;
-        this.$nextTick(() => this.$refs.content?.focus());
     },
     closeDrawer() {
         if (!this.open) {
