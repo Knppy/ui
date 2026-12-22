@@ -28,6 +28,18 @@ export const menuNavigation = {
             return;
         }
 
+        if (event.key === 'Enter' || event.key === ' ') {
+            // Leave a link or button inside an item to the browser.
+            if (menuItems(event.currentTarget).includes(event.target)) {
+                event.preventDefault();
+
+                if (!event.repeat) {
+                    event.target.click();
+                }
+            }
+            return;
+        }
+
         if (event.key.length === 1 && !event.ctrlKey && !event.metaKey && !event.altKey) {
             const items = menuItems(event.currentTarget);
             const query = event.key.toLocaleLowerCase();
