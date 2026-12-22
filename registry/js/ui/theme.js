@@ -1,23 +1,15 @@
 const themeStore = {
     // 'class' and 'system' enable dark mode, false disables it. 'light' starts in light mode.
     darkMode: 'light',
+    mode: 'light',
     apply() {
         const root = document.documentElement;
         if (this.darkMode !== false) {
             root.classList.toggle('dark', this.isDark);
         }
     },
-    attr(root, name, value, fallback) {
-        if (value && value !== fallback) {
-            root.setAttribute(name, value);
-        } else {
-            root.removeAttribute(name);
-        }
-    },
     init() {
-        if (!localStorage.getItem('theme:mode')) {
-            this.mode = this.darkMode === 'system' ? 'system' : 'light';
-        }
+        this.mode = localStorage.getItem('theme:mode') ?? (this.darkMode === 'system' ? 'system' : 'light');
         this.apply();
 
         window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
@@ -51,7 +43,7 @@ const themeStore = {
 
         this.setMode(this.isDark ? 'light' : 'dark');
     },
-}
+};
 
 export default function (Alpine) {
     Alpine.store('theme', themeStore);

@@ -8,8 +8,8 @@ return [
     | Cache Store
     |--------------------------------------------------------------------------
     |
-    | Knppy UI uses Laravel's cache system to store the merged classes.
-    | Here you can customize the cache store that Knppy UI uses.
+    | Merged classes are kept in memory, which is faster than most cache
+    | stores. Set a store here to also share them between requests.
     |
     */
     'cache_store' => env('UI_CACHE_STORE'),
@@ -59,7 +59,7 @@ return [
     |--------------------------------------------------------------------------
     |
     | Options passed to tailwind-merge-php: extra class groups, a Tailwind
-    | prefix (UI_MERGE_PREFIX) and theme values, used when merging the
+    | prefix (UI_MERGE_PREFIX, e.g. tw) and theme values, used when merging the
     | classes of components through Ui::classes() and twMerge().
     |
     */

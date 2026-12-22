@@ -12,6 +12,10 @@ const scrollArea = () => ({
         this.mutationObserver = new MutationObserver(() => this.$nextTick(() => this.update()));
         this.mutationObserver.observe(this.viewport, { childList: true, subtree: true, characterData: true });
     },
+    destroy() {
+        this.resizeObserver?.disconnect();
+        this.mutationObserver?.disconnect();
+    },
     update() {
         if (!this.viewport) {
             return;

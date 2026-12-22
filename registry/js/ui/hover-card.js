@@ -1,5 +1,6 @@
 import { anchor } from '@alpinejs/anchor';
 import { use } from './lib/plugins.js';
+import { trackLayer } from './lib/layers.js';
 
 const hoverCard = (openDelay = 700, closeDelay = 300) => ({
     open: false,
@@ -7,6 +8,13 @@ const hoverCard = (openDelay = 700, closeDelay = 300) => ({
     closeDelay,
     trigger: null,
     timer: null,
+    releaseLayer: null,
+    init() {
+        this.releaseLayer = trackLayer(this, 'open', () => this.open = false);
+    },
+    destroy() {
+        this.releaseLayer();
+    },
     registerTrigger(trigger, delay = null, closeDelay = null) {
         this.trigger = trigger;
 

@@ -1,0 +1,9 @@
+<x-browser-page>
+    <x-ui.dropdown-menu>
+        <x-ui.dropdown-menu-trigger><x-ui.button>Actions</x-ui.button></x-ui.dropdown-menu-trigger>
+        <x-ui.dropdown-menu-content>
+            <x-ui.dropdown-menu-item>Copy</x-ui.dropdown-menu-item>
+            <x-ui.dropdown-menu-item>Paste</x-ui.dropdown-menu-item>
+        </x-ui.dropdown-menu-content>
+    </x-ui.dropdown-menu>
+</x-browser-page>

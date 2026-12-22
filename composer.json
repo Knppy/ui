@@ -27,7 +27,6 @@
   ],
   "require": {
     "php": "^8.3",
-    "gehrisandro/tailwind-merge-php": "^1.2",
     "illuminate/cache": "^12.9||^13.0",
     "illuminate/console": "^12.9||^13.0",
     "illuminate/filesystem": "^12.9||^13.0",
@@ -36,7 +35,8 @@
     "illuminate/support": "^12.9||^13.0",
     "illuminate/view": "^12.9||^13.0",
     "laravel/prompts": "^0.3",
-    "psr/simple-cache": "^3.0"
+    "psr/simple-cache": "^3.0",
+    "tales-from-a-dev/tailwind-merge-php": "^0.5.1"
   },
   "require-dev": {
     "larastan/larastan": "^3.9",

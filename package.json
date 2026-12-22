@@ -2,9 +2,20 @@
     "$schema": "https://www.schemastore.org/package.json",
     "private": true,
     "type": "module",
+    "scripts": {
+        "build:browser": "vite build",
+        "test:browser": "playwright test"
+    },
     "devDependencies": {
+        "@alpinejs/anchor": "^3.17.4",
+        "@alpinejs/collapse": "^3.17.4",
+        "@alpinejs/focus": "^3.17.4",
+        "@floating-ui/dom": "^1.8.0",
+        "@playwright/test": "~1.58.0",
+        "alpinejs": "^3.17.4",
         "prettier": "^3.10.1",
         "prettier-plugin-blade": "^3.3.3",
-        "prettier-plugin-tailwindcss": "^0.8.1"
+        "prettier-plugin-tailwindcss": "^0.8.1",
+        "vite": "^8.0.0"
     }
 }

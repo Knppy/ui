@@ -16,7 +16,7 @@
         {
             "path": "popover.blade.php",
             "type": "registry:ui",
-            "content": "@props(['open' => false])\n\n<span\n    x-data=\"uiPopover(@js($open))\"\n    x-modelable=\"open\"\n    x-on:keydown.escape.window=\"open = false\"\n    data-slot=\"popover\"\n    {{ $attributes }}\n>\n    {{ $slot }}\n</span>\n"
+            "content": "@props(['open' => false])\n\n<span\n    x-data=\"uiPopover(@js($open))\"\n    x-modelable=\"open\"\n    data-slot=\"popover\"\n    {{ $attributes }}\n>\n    {{ $slot }}\n</span>\n"
         },
         {
             "path": "popover-anchor.blade.php",
@@ -51,7 +51,7 @@
         {
             "path": "ui/popover.js",
             "type": "registry:js",
-            "content": "import { anchor } from '@alpinejs/anchor';\nimport { use } from './lib/plugins.js';\n\nconst popover = (open = false) => ({\n    open,\n    trigger: null,\n    close() {\n        this.open = false;\n    },\n    registerTrigger(trigger) {\n        this.trigger = trigger;\n        trigger?.setAttribute('aria-haspopup', 'dialog');\n\n        if (trigger instanceof HTMLButtonElement && !trigger.hasAttribute('type')) {\n            trigger.type = 'button';\n        }\n    },\n    toggle() {\n        this.open = !this.open;\n    },\n});\n\nexport default function (Alpine) {\n    use(Alpine, anchor);\n    Alpine.data('uiPopover', popover);\n}\n"
+            "content": "import { anchor } from '@alpinejs/anchor';\nimport { use } from './lib/plugins.js';\nimport { trackLayer } from './lib/layers.js';\n\nconst popover = (open = false) => ({\n    open,\n    trigger: null,\n    releaseLayer: null,\n    init() {\n        this.releaseLayer = trackLayer(this, 'open', () => this.close());\n    },\n    destroy() {\n        this.releaseLayer();\n    },\n    close() {\n        this.open = false;\n    },\n    registerTrigger(trigger) {\n        this.trigger = trigger;\n        trigger?.setAttribute('aria-haspopup', 'dialog');\n\n        if (trigger instanceof HTMLButtonElement && !trigger.hasAttribute('type')) {\n            trigger.type = 'button';\n        }\n    },\n    toggle() {\n        this.open = !this.open;\n    },\n});\n\nexport default function (Alpine) {\n    use(Alpine, anchor);\n    Alpine.data('uiPopover', popover);\n}\n"
         }
     ]
 }

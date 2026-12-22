@@ -16,7 +16,7 @@
         {
             "path": "tooltip.blade.php",
             "type": "registry:ui",
-            "content": "@props(['delayDuration' => null])\n\n<span\n    x-data=\"uiTooltip(@js($delayDuration) ?? $data.uiTooltipDelay ?? 0)\"\n    x-on:keydown.escape.window=\"hide()\"\n    data-slot=\"tooltip\"\n    {{ $attributes }}\n>\n    {{ $slot }}\n</span>\n"
+            "content": "@props(['delayDuration' => null])\n\n<span\n    x-data=\"uiTooltip(@js($delayDuration) ?? $data.uiTooltipDelay ?? 0)\"\n    data-slot=\"tooltip\"\n    {{ $attributes }}\n>\n    {{ $slot }}\n</span>\n"
         },
         {
             "path": "tooltip-content.blade.php",
@@ -36,7 +36,7 @@
         {
             "path": "ui/tooltip.js",
             "type": "registry:js",
-            "content": "import { anchor } from '@alpinejs/anchor';\nimport { use } from './lib/plugins.js';\nimport { nextId } from './lib/id.js';\n\nconst tooltip = (delay = 0) => ({\n    open: false,\n    timer: null,\n    id: nextId(),\n    trigger: null,\n    get contentId() {\n        return `ui-tooltip-${this.id}`;\n    },\n    registerTrigger(trigger) {\n        this.trigger = trigger;\n\n        if (trigger instanceof HTMLButtonElement && !trigger.hasAttribute('type')) {\n            trigger.type = 'button';\n        }\n\n    },\n    show() {\n        clearTimeout(this.timer);\n        this.timer = setTimeout(() => this.open = true, delay);\n    },\n    hide() {\n        clearTimeout(this.timer);\n        this.open = false;\n    },\n});\n\nexport default function (Alpine) {\n    use(Alpine, anchor);\n    Alpine.data('uiTooltip', tooltip);\n}\n"
+            "content": "import { anchor } from '@alpinejs/anchor';\nimport { use } from './lib/plugins.js';\nimport { nextId } from './lib/id.js';\nimport { trackLayer } from './lib/layers.js';\n\nconst tooltip = (delay = 0) => ({\n    open: false,\n    timer: null,\n    id: nextId(),\n    trigger: null,\n    releaseLayer: null,\n    init() {\n        this.releaseLayer = trackLayer(this, 'open', () => this.hide());\n    },\n    destroy() {\n        this.releaseLayer();\n    },\n    get contentId() {\n        return `ui-tooltip-${this.id}`;\n    },\n    registerTrigger(trigger) {\n        this.trigger = trigger;\n\n        if (trigger instanceof HTMLButtonElement && !trigger.hasAttribute('type')) {\n            trigger.type = 'button';\n        }\n    },\n    show() {\n        clearTimeout(this.timer);\n        this.timer = setTimeout(() => this.open = true, delay);\n    },\n    hide() {\n        clearTimeout(this.timer);\n        this.open = false;\n    },\n});\n\nexport default function (Alpine) {\n    use(Alpine, anchor);\n    Alpine.data('uiTooltip', tooltip);\n}\n"
         }
     ]
 }

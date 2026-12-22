@@ -1,11 +1,22 @@
 import { focus } from '@alpinejs/focus';
 import { use } from './lib/plugins.js';
 import { nextId } from './lib/id.js';
+import { trackLayer, trackModal } from './lib/layers.js';
 
 const dialog = (open = false) => ({
     open,
     id: nextId(),
     trigger: null,
+    releaseLayer: null,
+    releaseModal: null,
+    init() {
+        this.releaseLayer = trackLayer(this, 'open', () => this.closeDialog());
+        this.releaseModal = trackModal(this, 'open', () => this.$refs.content);
+    },
+    destroy() {
+        this.releaseLayer();
+        this.releaseModal();
+    },
     get titleId() {
         return `ui-dialog-${this.id}-title`;
     },

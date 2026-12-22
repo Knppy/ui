@@ -7,7 +7,6 @@
     x-data="uiNavigationMenu(@js($value), @js($viewport))"
     x-init="initialize($el)"
     x-modelable="value"
-    x-on:keydown.escape.window="closeMenu()"
     x-on:click.outside="closeMenu()"
     data-slot="navigation-menu"
     data-viewport="{{ $viewport ? 'true' : 'false' }}"

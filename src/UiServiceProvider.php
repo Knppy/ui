@@ -12,8 +12,7 @@ use Knppy\Ui\Console\Commands\InstallCommand;
 use Knppy\Ui\Console\Commands\ListCommand;
 use Knppy\Ui\Registry\Registry;
 use Psr\SimpleCache\CacheInterface;
-use TailwindMerge\Support\Config;
-use TailwindMerge\TailwindMerge;
+use TalesFromADev\TailwindMerge\TailwindMerge;
 
 class UiServiceProvider extends ServiceProvider
 {
@@ -25,14 +24,11 @@ class UiServiceProvider extends ServiceProvider
         $this->mergeConfigFrom(__DIR__.'/../config/ui.php', 'ui');
 
         $this->app->singleton(ClassBuilder::class);
-        $this->app->singleton(TailwindMerge::class, function () {
-            Config::setAdditionalConfig(config('ui.twMerge', []));
-
-            return new TailwindMerge(
-                Config::getMergedConfig(),
-                $this->getCacheStore(),
-            );
-        });
+        $this->app->singleton(TailwindMerge::class, fn () => new TailwindMerge(
+            // Leave out empty options, so the precompiled default class map is used.
+            array_filter(config('ui.twMerge', [])),
+            $this->getCacheStore(),
+        ));
 
         $this->app->singleton(Ui::class);
 
@@ -77,17 +73,19 @@ class UiServiceProvider extends ServiceProvider
         ComponentAttributeBag::macro('twMerge', function (...$args): ComponentAttributeBag {
             /** @var ComponentAttributeBag $this */
             $this->offsetSet('class', resolve(TailwindMerge::class)
-                ->merge($args, ($this->get('class', ''))));
+                ->merge(array_values($args), $this->get('class', '')));
 
             return $this;
         });
     }
 
     /**
-     * Get the cache store instance that will be used by Knppy UI.
+     * Get the persistent cache store for merged classes, if one is configured.
      */
-    private function getCacheStore(): CacheInterface
+    private function getCacheStore(): ?CacheInterface
     {
-        return Cache::memo(config('ui.cache_store'));
+        $store = config('ui.cache_store');
+
+        return $store === null ? null : Cache::store($store);
     }
 }

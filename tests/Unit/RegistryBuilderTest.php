@@ -102,3 +102,57 @@ it('ships the Alpine module and base item for every component that uses Alpine d
         }
     }
 });
+
+it('declares every component and module an item uses', function () {
+    $root = __DIR__.'/../../';
+    $items = collect(json_decode(File::get($root.'registry/registry.json'), true)['items'])->keyBy('name');
+    $owners = $items->flatMap(fn (array $item): array => collect($item['files'])
+        ->mapWithKeys(fn (string $file): array => [basename($file, '.blade.php') => $item['name']])->all());
+
+    $closure = function (string $name, array $seen = []) use (&$closure, $items): array {
+        foreach ($items[$name]['registryDependencies'] as $dependency) {
+            if (! in_array($dependency, [...$seen, $name], true)) {
+                $seen = $closure($dependency, [...$seen, $name]);
+            }
+        }
+
+        return array_values(array_unique([...$seen, $name]));
+    };
+
+    $missing = [];
+
+    foreach ($items as $name => $item) {
+        $installed = $items->only($closure($name));
+        $files = $installed->flatMap(fn (array $item): array => $item['files']);
+
+        foreach ($item['files'] as $file) {
+            $content = File::get($root.$file);
+            preg_match_all('/<x-ui\.([\w-]+)/', $content, $components);
+            preg_match_all("/from '\.\/([^']+)'/", $content, $modules);
+
+            foreach (array_unique($components[1]) as $component) {
+                if (! $installed->has($owners[$component] ?? '')) {
+                    $missing[] = "{$name}: <x-ui.{$component}>";
+                }
+            }
+
+            foreach ($modules[1] as $module) {
+                if (! $files->contains(dirname($file).'/'.$module)) {
+                    $missing[] = "{$name}: {$module}";
+                }
+            }
+        }
+    }
+
+    expect($missing)->toBe([]);
+});
+
+it('lists every source file in the registry', function () {
+    $root = realpath(__DIR__.'/../..').'/';
+    $listed = collect(json_decode(File::get($root.'registry/registry.json'), true)['items'])->flatMap(fn (array $item): array => $item['files']);
+
+    $sources = collect([...File::allFiles($root.'registry/ui'), ...File::allFiles($root.'registry/js')])
+        ->map(fn ($file): string => str_replace([$root, '\\'], ['', '/'], $file->getPathname()));
+
+    expect($sources->diff($listed)->values()->all())->toBe([]);
+});

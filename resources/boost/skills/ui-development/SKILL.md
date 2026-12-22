@@ -58,6 +58,8 @@ Interactive families (need the Alpine loader):
 - `message-scroller`, `navigation-menu`, `popover`, `radio-group`, `resizable`, `scroll-area`, `select`, `sheet`
 - `sidebar`, `slider`, `sonner`, `switch`, `tabs`, `toggle`, `toggle-group`, `tooltip`
 
+The `theme` item adds `$store.theme` for dark mode (`$store.theme.toggle()`, `$store.theme.setMode('dark')`).
+
 Families use flat kebab-case children such as `alert-description`, `dialog-trigger`, `dialog-content`, `select-item`,
 `sidebar-menu-button`, and `table-row`. The installed component source is authoritative for children and props.
 

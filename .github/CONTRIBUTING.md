@@ -41,3 +41,11 @@ Run all tests:
 ```bash
 composer test
 ```
+
+The interactive components are also tested in a real browser:
+
+```bash
+npm install
+npx playwright install chromium
+npm run test:browser
+```
