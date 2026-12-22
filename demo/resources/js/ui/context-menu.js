@@ -1,6 +1,7 @@
 import { anchor } from '@alpinejs/anchor';
 import { use } from './lib/plugins.js';
 import { menuNavigation, dropdownMenuCheckbox, dropdownMenuRadioGroup, dropdownMenuSub } from './lib/menu.js';
+import { trackLayer } from './lib/layers.js';
 
 const contextMenu = (open = false) => ({
     ...menuNavigation,
@@ -9,6 +10,13 @@ const contextMenu = (open = false) => ({
     content: null,
     x: 0,
     y: 0,
+    releaseLayer: null,
+    init() {
+        this.releaseLayer = trackLayer(this, 'open', () => this.closeMenu());
+    },
+    destroy() {
+        this.releaseLayer();
+    },
     registerTrigger(trigger) {
         this.trigger = trigger;
         trigger?.setAttribute('aria-haspopup', 'menu');

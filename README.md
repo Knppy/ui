@@ -105,13 +105,21 @@ import './ui.js';
 
 The loader uses Vite's `import.meta.glob('./ui/*.js')`, so every module `ui:add` drops into `resources/js/ui/` registers itself with Alpine automatically. Delete a module and it stops being registered. The loader also adds `x-data` to `<body>` (unless it already has one) so magics like `$toast` work anywhere on the page. Add `"js": "resources/js"` to `aliases` in `components.json` if it is missing.
 
+Escape closes the topmost open overlay only, so nested dialogs and menus close one at a time.
+
+For dark mode, add the `theme` item. It provides `$store.theme`, which remembers the chosen mode:
+
+```blade
+<button type="button" x-on:click="$store.theme.toggle()">Toggle theme</button>
+```
+
 ### Livewire
 
 When Livewire is on the page, its bundled Alpine instance is used and the loader does not start a second one. Components that expose state through `x-modelable` (for example `dialog`, `select`, `checkbox`, `switch`, `slider`, `tabs`) accept `x-model` and `wire:model`.
 
 ### Helpers
 
-`Ui::classes('base')->add('more')` builds class strings, and `$attributes->twMerge('base classes')` merges a component attribute bag with Tailwind-aware conflict resolution. Tune the merger (class groups, prefix, theme) under `twMerge` in `config/ui.php`.
+`Ui::classes('base')->add('more')` builds class strings, and `$attributes->twMerge('base classes')` merges a component attribute bag with Tailwind-aware conflict resolution. Tune the merger (class groups, prefix, theme) under `twMerge` in `config/ui.php`. Merged classes are kept in memory; set `UI_CACHE_STORE` to also share them between requests through a cache store.
 
 ## Changelog
 

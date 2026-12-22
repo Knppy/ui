@@ -3,6 +3,7 @@ const sidebar = (open = true) => ({
     openMobile: false,
     isMobile: false,
     media: null,
+    updateMobile: null,
     get state() {
         return this.open ? 'expanded' : 'collapsed';
     },
@@ -17,12 +18,16 @@ const sidebar = (open = true) => ({
 
         this.media = window.matchMedia('(max-width: 767px)');
         this.isMobile = this.media.matches;
-        this.media.addEventListener('change', (event) => {
+        this.updateMobile = (event) => {
             this.isMobile = event.matches;
             if (!this.isMobile) {
                 this.openMobile = false;
             }
-        });
+        };
+        this.media.addEventListener('change', this.updateMobile);
+    },
+    destroy() {
+        this.media.removeEventListener('change', this.updateMobile);
     },
     setOpen(open) {
         this.open = open;

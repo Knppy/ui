@@ -16,7 +16,16 @@
 - Ask before `ui:install` overwrites an existing `app.css` (requires `--force` without interaction), and create `resources/css` when it is missing.
 - Resolve every component before `ui:add` writes files, so a failure leaves the project untouched.
 - Limit `ui:add --overwrite` to the named components; their dependencies are kept.
-- Require Laravel 12.9 or newer (for `Cache::memo()`) and declare the Illuminate, Prompts and simple-cache packages that are used directly.
+- Require Laravel 12.9 or newer and declare the Illuminate, Prompts and simple-cache packages that are used directly.
+- Merge Tailwind v4 classes correctly by switching to `tales-from-a-dev/tailwind-merge-php`. Code that resolves `TailwindMerge\TailwindMerge` must use `TalesFromADev\TailwindMerge\TailwindMerge`, and a prefix is now written without separator (`tw`).
+- Keep merged classes in memory instead of the default cache store; set `UI_CACHE_STORE` to use one.
+- Close only the topmost overlay with Escape, and keep a dialog open when a control inside it handles the key.
+- Keep overlays nested in a dialog available to screen readers, and return focus to the trigger when a dialog closes.
+- Move focus to the first control (or `[autofocus]` element) when a dialog or drawer opens, instead of sometimes to the dialog itself.
+- Fix `select` and `combobox` picking the wrong option, or none, when used right after opening.
+- Add the `theme` item (`$store.theme`), and hide `x-cloak` elements in the generated `app.css`.
+- Clean up listeners and observers when components are removed from the page.
+- Add the missing `separator` dependency of `button-group`.
 - Reject registry items whose Composer or npm dependencies are not plain package names.
 
 ## [0.6.1](https://github.com/knppy/ui/commits/master/compare/0.6.0...0.6.1) - 2026-11-11

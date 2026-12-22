@@ -1,0 +1,20 @@
+{
+    "name": "theme",
+    "type": "registry:js",
+    "title": "Theme",
+    "description": "An Alpine store that toggles dark mode and remembers the choice.",
+    "registryDependencies": [
+        "alpine"
+    ],
+    "dependencies": {
+        "composer": [],
+        "npm": []
+    },
+    "files": [
+        {
+            "path": "ui/theme.js",
+            "type": "registry:js",
+            "content": "const themeStore = {\n    // 'class' and 'system' enable dark mode, false disables it. 'light' starts in light mode.\n    darkMode: 'light',\n    mode: 'light',\n    apply() {\n        const root = document.documentElement;\n        if (this.darkMode !== false) {\n            root.classList.toggle('dark', this.isDark);\n        }\n    },\n    init() {\n        this.mode = localStorage.getItem('theme:mode') ?? (this.darkMode === 'system' ? 'system' : 'light');\n        this.apply();\n\n        window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {\n            if (this.mode === 'system') {\n                this.apply();\n            }\n        });\n    },\n    get isDark() {\n        if (this.darkMode === false) {\n            return false;\n        }\n\n        return this.mode === 'dark' ||\n            (this.mode === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);\n    },\n    set(key, value) {\n        this[key] = value;\n        localStorage.setItem('theme:' + key, value);\n        this.apply();\n    },\n\n    setMode(mode) {\n        this.set('mode', mode);\n    },\n\n    toggle() {\n        if (this.darkMode === false) {\n            return;\n        }\n\n        this.setMode(this.isDark ? 'light' : 'dark');\n    },\n};\n\nexport default function (Alpine) {\n    Alpine.store('theme', themeStore);\n}\n"
+        }
+    ]
+}

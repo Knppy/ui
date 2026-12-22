@@ -1,6 +1,7 @@
 import { anchor } from '@alpinejs/anchor';
 import { use } from './lib/plugins.js';
 import { menuNavigation, dropdownMenuCheckbox, dropdownMenuSub } from './lib/menu.js';
+import { trackLayer } from './lib/layers.js';
 
 const menubarRadioGroup = (value = null) => ({
     selectedValue: value,
@@ -16,6 +17,13 @@ const menubar = (value = null) => ({
     activeMenu: value,
     triggers: {},
     contents: {},
+    releaseLayer: null,
+    init() {
+        this.releaseLayer = trackLayer(this, 'activeMenu', () => this.closeMenu());
+    },
+    destroy() {
+        this.releaseLayer();
+    },
     get value() {
         return this.activeMenu;
     },

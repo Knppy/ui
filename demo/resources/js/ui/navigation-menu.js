@@ -1,4 +1,5 @@
 import { nextId } from './lib/id.js';
+import { trackLayer } from './lib/layers.js';
 
 const navigationMenu = (value = null, usesViewport = true) => ({
     value,
@@ -10,6 +11,13 @@ const navigationMenu = (value = null, usesViewport = true) => ({
     contents: [],
     closeTimer: null,
     id: nextId(),
+    releaseLayer: null,
+    init() {
+        this.releaseLayer = trackLayer(this, 'value', () => this.closeMenu());
+    },
+    destroy() {
+        this.releaseLayer();
+    },
     itemValue(element) {
         return element.closest('[data-slot="navigation-menu-item"]')?.dataset.value ?? null;
     },

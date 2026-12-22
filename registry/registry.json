@@ -87,7 +87,24 @@
         "registry/js/ui.js",
         "registry/js/ui/lib/id.js",
         "registry/js/ui/lib/plugins.js",
-        "registry/js/ui/lib/disclosure.js"
+        "registry/js/ui/lib/disclosure.js",
+        "registry/js/ui/lib/layers.js"
+      ]
+    },
+    {
+      "name": "theme",
+      "type": "registry:js",
+      "title": "Theme",
+      "description": "An Alpine store that toggles dark mode and remembers the choice.",
+      "registryDependencies": [
+        "alpine"
+      ],
+      "dependencies": {
+        "composer": [],
+        "npm": []
+      },
+      "files": [
+        "registry/js/ui/theme.js"
       ]
     },
     {
@@ -239,7 +256,8 @@
       "title": "Button Group",
       "description": "A container that groups related buttons together with consistent styling.",
       "registryDependencies": [
-        "button"
+        "button",
+        "separator"
       ],
       "dependencies": {
         "composer": [],

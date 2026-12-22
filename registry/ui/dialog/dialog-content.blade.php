@@ -7,13 +7,12 @@
         x-show="open"
         x-transition
         x-ref="content"
-        x-trap.inert.noscroll="open"
+        x-trap.noscroll.noreturn="open"
         x-bind:id="`ui-dialog-${id}-content`"
         x-bind:aria-labelledby="titleId"
         x-bind:aria-describedby="descriptionId"
         x-bind:data-state="open ? 'open' : 'closed'"
         role="dialog"
-        aria-modal="true"
         tabindex="-1"
         data-slot="dialog-content"
         {{ $attributes->twMerge(['class' => 'fixed top-[50%] left-[50%] z-50 grid w-full max-w-[calc(100%-2rem)] translate-x-[-50%] translate-y-[-50%] gap-4 rounded-lg border bg-background p-6 shadow-lg outline-none sm:max-w-lg']) }}

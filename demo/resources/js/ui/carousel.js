@@ -10,6 +10,9 @@ const carousel = (orientation = 'horizontal') => ({
         this.resizeObserver.observe(viewport);
         this.$nextTick(() => this.update());
     },
+    destroy() {
+        this.resizeObserver?.disconnect();
+    },
     update() {
         if (!this.viewport) {
             return;

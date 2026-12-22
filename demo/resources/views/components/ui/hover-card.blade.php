@@ -2,7 +2,6 @@
 
 <span
     x-data="uiHoverCard({{ (int) $openDelay }}, {{ (int) $closeDelay }})"
-    x-on:keydown.escape.window="open = false"
     data-slot="hover-card"
     {{ $attributes }}
 >

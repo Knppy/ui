@@ -57,11 +57,8 @@ const select = (value = null, disabled = false) => ({
         }
 
         this.open = true;
-        this.$nextTick(() => {
-            const selected = this.selectableOptions.indexOf(this.selectedOption);
-            this.activeIndex = selected >= 0 ? selected : 0;
-            this.positionContent();
-        });
+        this.activeIndex = Math.max(0, this.selectableOptions.indexOf(this.selectedOption));
+        this.$nextTick(() => this.positionContent());
     },
     closeList(focus = false) {
         this.open = false;
@@ -199,6 +196,9 @@ const select = (value = null, disabled = false) => ({
 
         Object.assign(this.content.style, { left: `${left}px`, top: `${top}px` });
         this.content.dataset.side = top < triggerRect.top ? 'top' : 'bottom';
+    },
+    destroy() {
+        this.cleanupPosition?.();
     },
 });
 

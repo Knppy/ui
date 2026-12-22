@@ -58,6 +58,19 @@
             }
         },
         {
+            "name": "theme",
+            "type": "registry:js",
+            "title": "Theme",
+            "description": "An Alpine store that toggles dark mode and remembers the choice.",
+            "registryDependencies": [
+                "alpine"
+            ],
+            "dependencies": {
+                "composer": [],
+                "npm": []
+            }
+        },
+        {
             "name": "alpine-menu",
             "type": "registry:js",
             "title": "Alpine Menu",
@@ -159,7 +172,8 @@
             "title": "Button Group",
             "description": "A container that groups related buttons together with consistent styling.",
             "registryDependencies": [
-                "button"
+                "button",
+                "separator"
             ],
             "dependencies": {
                 "composer": [],

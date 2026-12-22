@@ -1,6 +1,7 @@
 import { focus } from '@alpinejs/focus';
 import { use } from './lib/plugins.js';
 import { nextId } from './lib/id.js';
+import { trackLayer, trackModal } from './lib/layers.js';
 
 const drawer = (open = false, direction = 'bottom', dismissible = true) => ({
     open,
@@ -8,6 +9,16 @@ const drawer = (open = false, direction = 'bottom', dismissible = true) => ({
     dismissible,
     id: nextId(),
     trigger: null,
+    releaseLayer: null,
+    releaseModal: null,
+    init() {
+        this.releaseLayer = trackLayer(this, 'open', () => this.dismissible && this.closeDrawer());
+        this.releaseModal = trackModal(this, 'open', () => this.$refs.content);
+    },
+    destroy() {
+        this.releaseLayer();
+        this.releaseModal();
+    },
     get titleId() {
         return `ui-drawer-${this.id}-title`;
     },
@@ -22,10 +33,10 @@ const drawer = (open = false, direction = 'bottom', dismissible = true) => ({
             trigger.type = 'button';
         }
     },
+    // The focus trap on the content moves focus into the drawer.
     openDrawer(trigger = null) {
         this.trigger = trigger ?? this.trigger;
         this.open = true;
-        this.$nextTick(() => this.$refs.content?.focus());
     },
     closeDrawer() {
         if (!this.open) {

@@ -21,6 +21,10 @@ const messageScroller = () => ({
         });
         this.mutationObserver.observe(viewport, { childList: true, subtree: true, characterData: true });
     },
+    destroy() {
+        this.resizeObserver?.disconnect();
+        this.mutationObserver?.disconnect();
+    },
     updateScrollState() {
         if (!this.viewport) {
             return;

@@ -100,12 +100,11 @@ const combobox = (value = null, multiple = false, disabled = false) => ({
             this.searchQuery = '';
         }
 
+        const selected = this.visibleOptions.indexOf(this.selectedOption);
+
         this.open = true;
-        this.$nextTick(() => {
-            const selected = this.visibleOptions.indexOf(this.selectedOption);
-            this.activeIndex = selected >= 0 ? selected : (this.visibleOptions.length ? 0 : -1);
-            this.positionContent();
-        });
+        this.activeIndex = selected >= 0 ? selected : (this.visibleOptions.length ? 0 : -1);
+        this.$nextTick(() => this.positionContent());
     },
     closeList() {
         this.open = false;
@@ -121,10 +120,7 @@ const combobox = (value = null, multiple = false, disabled = false) => ({
     filter() {
         this.searchQuery = this.query;
         this.openList(false);
-        this.$nextTick(() => {
-            this.activeIndex = this.visibleOptions.length ? 0 : -1;
-            this.positionContent();
-        });
+        this.activeIndex = this.visibleOptions.length ? 0 : -1;
     },
     clear() {
         this.value = this.multiple ? [] : null;
