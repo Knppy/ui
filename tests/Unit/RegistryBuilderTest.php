@@ -6,7 +6,7 @@ use Illuminate\Support\Facades\File;
 use Knppy\Ui\Registry\Builder;
 
 it('builds items with the source file content inlined', function () {
-    $output = sys_get_temp_dir().'/knppy-build-'.uniqid();
+    $output = temporaryPath('build');
 
     (new Builder)->build(__DIR__.'/../..', $output);
 
@@ -19,7 +19,7 @@ it('builds items with the source file content inlined', function () {
 });
 
 it('writes a registry.json listing without file contents', function () {
-    $output = sys_get_temp_dir().'/knppy-build-'.uniqid();
+    $output = temporaryPath('build');
 
     (new Builder)->build(__DIR__.'/../..', $output);
 
@@ -31,7 +31,7 @@ it('writes a registry.json listing without file contents', function () {
 });
 
 it('keeps the committed registry/r in sync with the sources', function () {
-    $output = sys_get_temp_dir().'/knppy-build-'.uniqid();
+    $output = temporaryPath('build');
 
     $written = (new Builder)->build(__DIR__.'/../..', $output);
 
@@ -44,7 +44,7 @@ it('keeps the committed registry/r in sync with the sources', function () {
 });
 
 it('fails when a listed source file is missing', function () {
-    $root = sys_get_temp_dir().'/knppy-root-'.uniqid();
+    $root = temporaryPath('root');
     File::ensureDirectoryExists($root.'/registry');
     File::put($root.'/registry/registry.json', json_encode(['items' => [['name' => 'x', 'files' => ['registry/ui/x/x.blade.php']]]]));
 
@@ -56,7 +56,7 @@ it('fails when a listed source file is missing', function () {
 })->throws(RuntimeException::class, 'could not be read');
 
 it('installs javascript files into the js alias keeping their subdirectories', function () {
-    $root = sys_get_temp_dir().'/knppy-root-'.uniqid();
+    $root = temporaryPath('root');
     File::ensureDirectoryExists($root.'/registry/js/ui');
     File::ensureDirectoryExists($root.'/registry/ui/x');
     File::put($root.'/registry/js/ui/x.js', 'js');

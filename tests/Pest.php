@@ -35,3 +35,11 @@ function writeComponentsJson(array $overrides = []): void
         ...$overrides,
     ], JSON_THROW_ON_ERROR));
 }
+
+/**
+ * Get a temporary path that is unique across parallel test workers (uniqid() is not).
+ */
+function temporaryPath(string $name): string
+{
+    return sys_get_temp_dir()."/knppy-{$name}-".bin2hex(random_bytes(8));
+}

@@ -84,7 +84,7 @@ it('overwrites an existing app.css with --force', function () {
 });
 
 it('creates the css directory when it is missing', function () {
-    $project = sys_get_temp_dir().'/knppy-project-'.uniqid();
+    $project = temporaryPath('project');
     File::ensureDirectoryExists($project);
     $this->app->setBasePath($project);
 

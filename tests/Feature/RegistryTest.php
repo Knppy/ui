@@ -41,7 +41,7 @@ it('lets components.json registries override the configured ones', function () {
 });
 
 it('resolves a local directory registry', function () {
-    $directory = sys_get_temp_dir().'/knppy-registry-'.uniqid();
+    $directory = temporaryPath('registry');
     File::ensureDirectoryExists($directory);
     File::put("{$directory}/button.json", json_encode(registryPayload('button'), JSON_THROW_ON_ERROR));
 

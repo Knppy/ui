@@ -30,7 +30,8 @@ abstract class TestCase extends Orchestra
         $root = sys_get_temp_dir().'/knppy-components-'.$fingerprint;
 
         if (! File::isDirectory($root)) {
-            $staging = $root.'-'.uniqid();
+            // Parallel workers can get the same uniqid(), so use a random name.
+            $staging = $root.'-'.bin2hex(random_bytes(8));
             File::ensureDirectoryExists("{$staging}/components/ui");
 
             foreach ($sources as $file) {
