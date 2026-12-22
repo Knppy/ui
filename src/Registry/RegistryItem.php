@@ -7,6 +7,16 @@ namespace Knppy\Ui\Registry;
 final readonly class RegistryItem
 {
     /**
+     * A Composer package name with an optional constraint (acme/pkg:^1.0).
+     */
+    private const string COMPOSER_PACKAGE = '/^[a-z0-9][a-z0-9_.-]*\/[a-z0-9][a-z0-9_.-]*(:[\w.^~*<>=!|, @#\/-]+)?$/iD';
+
+    /**
+     * An npm package name with an optional version (@scope/pkg@^1.0).
+     */
+    private const string NPM_PACKAGE = '/^(@[a-z0-9~][a-z0-9_.~-]*\/)?[a-z0-9~][a-z0-9_.~-]*(@[\w.^~*<>=| +-]+)?$/iD';
+
+    /**
      * @param  list<string>  $registryDependencies
      * @param  list<string>  $composerDependencies
      * @param  list<string>  $npmDependencies
@@ -51,8 +61,8 @@ final readonly class RegistryItem
             title: is_string($data['title'] ?? null) ? $data['title'] : $name,
             description: is_string($data['description'] ?? null) ? $data['description'] : '',
             registryDependencies: self::strings($data['registryDependencies'] ?? null),
-            composerDependencies: self::strings($dependencies['composer'] ?? null),
-            npmDependencies: self::strings($dependencies['npm'] ?? null),
+            composerDependencies: self::packages($dependencies['composer'] ?? null, self::COMPOSER_PACKAGE, $location),
+            npmDependencies: self::packages($dependencies['npm'] ?? null, self::NPM_PACKAGE, $location),
             files: array_values(array_map(
                 fn (mixed $file): RegistryFile => self::file($file, $type, $location),
                 $files,
@@ -75,6 +85,25 @@ final readonly class RegistryItem
             is_string($file['type'] ?? null) ? $file['type'] : $itemType,
             $file['content'],
         );
+    }
+
+    /**
+     * Get the packages of a decoded list, rejecting anything that Composer or npm
+     * would not read as a plain package name (such as an --option or a URL).
+     *
+     * @return list<string>
+     */
+    private static function packages(mixed $value, string $pattern, string $location): array
+    {
+        $packages = self::strings($value);
+
+        foreach ($packages as $package) {
+            if (preg_match($pattern, $package) !== 1) {
+                throw RegistryException::invalidItem($location, "package [{$package}] is not allowed");
+            }
+        }
+
+        return $packages;
     }
 
     /**

@@ -24,7 +24,7 @@ class AddCommand extends Command
     protected $signature = 'ui:add
         {components?* : Component names, e.g. button or @registry/button (omit to search)}
         {--all : Add every component of the default registry}
-        {--overwrite : Overwrite files that already exist}
+        {--overwrite : Overwrite existing files of the given components (not of their dependencies)}
         {--skip-packages : Do not install the required Composer and npm packages}
     ';
 
@@ -49,13 +49,9 @@ class AddCommand extends Command
                 return self::FAILURE;
             }
 
-            $result = new InstallResult;
+            $this->components->info('Adding '.implode(', ', $components).'...');
 
-            foreach ($components as $component) {
-                $this->components->info("Adding $component...");
-
-                $result = $result->merge($installer->install($component, (bool) $this->option('overwrite')));
-            }
+            $result = $installer->install($components, (bool) $this->option('overwrite'));
         } catch (RegistryException $exception) {
             $this->components->error($exception->getMessage());
 
@@ -120,7 +116,7 @@ class AddCommand extends Command
         }
 
         foreach ($result->skipped as $path) {
-            $this->line("   - $path already exists, skipped (use --overwrite).");
+            $this->line("   - $path already exists, skipped (name its component with --overwrite to replace it).");
         }
 
         foreach ($result->written as $path) {

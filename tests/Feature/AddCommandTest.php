@@ -236,3 +236,55 @@ it('fails without components when not interactive', function () {
         ->expectsOutputToContain('No components given')
         ->assertFailed();
 });
+
+it('only overwrites the named components, not their dependencies', function () {
+    writeComponentsJson();
+    Http::fake([
+        'ui.knppy.com/r/card.json' => Http::response(registryPayload('card', ['registryDependencies' => ['label']])),
+        'ui.knppy.com/r/label.json' => Http::response(registryPayload('label')),
+    ]);
+    File::ensureDirectoryExists(base_path('resources/views/components/ui'));
+    File::put(base_path('resources/views/components/ui/card.blade.php'), 'custom');
+    File::put(base_path('resources/views/components/ui/label.blade.php'), 'custom');
+
+    $this->artisan('ui:add', ['components' => ['card'], '--overwrite' => true])->assertSuccessful();
+
+    expect(File::get(base_path('resources/views/components/ui/card.blade.php')))->toBe('card content')
+        ->and(File::get(base_path('resources/views/components/ui/label.blade.php')))->toBe('custom');
+
+    $this->artisan('ui:add', ['components' => ['card', '@knppy/label'], '--overwrite' => true])->assertSuccessful();
+
+    expect(File::get(base_path('resources/views/components/ui/label.blade.php')))->toBe('label content');
+});
+
+it('writes nothing when one of the components cannot be installed', function (array $broken) {
+    writeComponentsJson(['aliases' => ['ui' => 'resources/views/components/ui']]);
+    Http::fake([
+        'ui.knppy.com/r/card.json' => Http::response(registryPayload('card')),
+        'ui.knppy.com/r/broken.json' => $broken === [] ? Http::response('', 404) : Http::response(registryPayload('broken', $broken)),
+    ]);
+    Process::fake();
+
+    $this->artisan('ui:add', ['components' => ['card', 'broken']])->assertFailed();
+
+    expect(File::exists(base_path('resources/views')))->toBeFalse();
+    Process::assertNothingRan();
+})->with([
+    'unknown component' => [[]],
+    'missing alias' => [['files' => [['path' => 'x.js', 'type' => 'registry:js', 'content' => 'x']]]],
+]);
+
+it('fetches and reports a shared dependency once', function () {
+    writeComponentsJson();
+    Http::fake([
+        'ui.knppy.com/r/card.json' => Http::response(registryPayload('card', ['registryDependencies' => ['label']])),
+        'ui.knppy.com/r/field.json' => Http::response(registryPayload('field', ['registryDependencies' => ['label']])),
+        'ui.knppy.com/r/label.json' => Http::response(registryPayload('label')),
+    ]);
+
+    $this->artisan('ui:add', ['components' => ['card', 'field']])
+        ->doesntExpectOutputToContain('already exists')
+        ->assertSuccessful();
+
+    Http::assertSentCount(3);
+});

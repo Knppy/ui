@@ -73,54 +73,73 @@ class Installer
     }
 
     /**
-     * Install an item and its registry dependencies into the project.
+     * Install items and their registry dependencies into the project.
+     *
+     * Everything is resolved before the first file is written, so an unknown
+     * component or missing alias leaves the project untouched. Overwriting only
+     * applies to the given items: existing files of dependencies are kept.
+     *
+     * @param  list<string>|string  $references
      *
      * @throws RegistryException
      */
-    public function install(string $reference, bool $overwrite = false): InstallResult
+    public function install(array|string $references, bool $overwrite = false): InstallResult
     {
-        $result = new InstallResult;
+        $references = (array) $references;
+        $items = $this->registry->resolveAll($references);
+        $requested = array_map($this->registry->qualify(...), $references);
 
-        foreach ($this->registry->resolveWithDependencies($reference) as $item) {
-            $result = $result->merge($this->installItem($item, $overwrite));
+        $result = new InstallResult;
+        $files = [];
+
+        foreach ($items as $key => $item) {
+            $replace = $overwrite && in_array($key, $requested, true);
+
+            foreach ($item->files as $file) {
+                $path = trim($this->aliasFor($file->type), '/').'/'.$file->path;
+
+                // Items can share a file: write it once, preferring a requested item.
+                if (! isset($files[$path]) || ($replace && ! $files[$path]['replace'])) {
+                    $files[$path] = ['content' => $file->content, 'replace' => $replace];
+                }
+            }
+
+            $result = $result->merge(new InstallResult(
+                composerDependencies: $item->composerDependencies,
+                npmDependencies: $item->npmDependencies,
+                fallbacks: $item->source === RegistrySource::Fallback ? [$item->name] : [],
+            ));
         }
 
-        return $result;
+        return $result->merge($this->write($files));
     }
 
     /**
-     * Write the files of a single item.
+     * Write files into the project, keeping existing ones unless they may be replaced.
      *
-     * @throws RegistryException
+     * @param  array<string, array{content: string, replace: bool}>  $files  Keyed by project-relative path.
      */
-    private function installItem(RegistryItem $item, bool $overwrite): InstallResult
+    private function write(array $files): InstallResult
     {
         $written = [];
         $skipped = [];
 
-        foreach ($item->files as $file) {
-            $relative = trim($this->aliasFor($file->type), '/').'/'.$file->path;
-            $absolute = base_path($relative);
+        foreach ($files as $path => $file) {
+            $absolute = base_path($path);
 
-            if (File::exists($absolute) && ! $overwrite) {
-                $skipped[] = $relative;
+            if (File::exists($absolute) && ! $file['replace']) {
+                $skipped[] = $path;
 
                 continue;
             }
 
             File::ensureDirectoryExists(dirname($absolute));
-            File::put($absolute, $file->content);
+            File::put($absolute, $file['content']);
 
-            $written[] = $relative;
+            $written[] = $path;
         }
 
-        return new InstallResult(
-            $written,
-            $skipped,
-            $item->composerDependencies,
-            $item->npmDependencies,
-            $item->source === RegistrySource::Fallback ? [$item->name] : [],
-        );
+        return new InstallResult($written, $skipped);
     }
 
     /**

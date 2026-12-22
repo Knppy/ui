@@ -19,7 +19,7 @@ class InstallCommand extends Command
      */
     protected $signature = 'ui:install
         {--baseColor= : Base color scheme}
-        {--force : Override existing configuration}
+        {--force : Overwrite an existing components.json and app.css}
     ';
 
     /**
@@ -50,14 +50,31 @@ class InstallCommand extends Command
             return self::FAILURE;
         }
 
+        // Never replace an existing app.css without permission.
+        $writeAppCss = ! File::exists(resource_path('css/app.css')) || $this->option('force');
+
+        if (! $writeAppCss) {
+            if (! $this->input->isInteractive()) {
+                $this->components->error('resources/css/app.css already exists. Use --force to overwrite it.');
+
+                return self::FAILURE;
+            }
+
+            $writeAppCss = $this->confirm('resources/css/app.css already exists. Overwrite it?');
+        }
+
         // Select a base color.
         $this->baseColor = $this->selectBaseColor();
 
-        // Generate the components.json file.
-        $this->createComponentsJson();
-
         // Generate the app.css file.
-        $this->createAppCss();
+        if ($writeAppCss) {
+            $this->createAppCss();
+        } else {
+            $this->components->warn('Kept resources/css/app.css. Components need the Knppy UI theme variables, run ui:install --force to write them.');
+        }
+
+        // Generate the components.json file last: it marks the project as initialized.
+        $this->createComponentsJson();
 
         return self::SUCCESS;
     }
@@ -95,6 +112,7 @@ class InstallCommand extends Command
         $fileContent = Str::of($stub)
             ->replace('{{THEME_VARIABLES}}', $this->baseColor->getAppCssVariables());
 
+        File::ensureDirectoryExists(resource_path('css'));
         File::put(resource_path('css/app.css'), $fileContent->value());
 
         $this->line('   ✓ app.css created successfully.');

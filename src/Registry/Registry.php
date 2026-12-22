@@ -54,11 +54,38 @@ class Registry
      */
     public function resolveWithDependencies(string $reference): array
     {
+        return array_values($this->resolveAll([$reference]));
+    }
+
+    /**
+     * Resolve several items and their registry dependencies, dependencies first.
+     *
+     * Every item is fetched once, however many items depend on it.
+     *
+     * @param  list<string>  $references
+     * @return array<string, RegistryItem> Items keyed by @registry/name.
+     *
+     * @throws RegistryException
+     */
+    public function resolveAll(array $references): array
+    {
         $resolved = [];
 
-        $this->collect($reference, $this->default, $resolved, []);
+        foreach ($references as $reference) {
+            $this->collect($reference, $this->default, $resolved, []);
+        }
 
-        return array_values($resolved);
+        return $resolved;
+    }
+
+    /**
+     * Get the full @registry/name of a reference.
+     *
+     * @throws RegistryException
+     */
+    public function qualify(string $reference): string
+    {
+        return implode('/', $this->parse($reference, $this->default));
     }
 
     /**
