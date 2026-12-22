@@ -6,7 +6,7 @@ use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Http;
 
 beforeEach(function () {
-    $this->project = sys_get_temp_dir().'/knppy-project-'.uniqid();
+    $this->project = temporaryPath('project');
     File::ensureDirectoryExists($this->project);
     $this->app->setBasePath($this->project);
 });

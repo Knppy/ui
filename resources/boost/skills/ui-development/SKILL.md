@@ -21,14 +21,15 @@ behavior or styling with custom Blade or Alpine code.
 
 1. Inspect the target Blade view, its layout, nearby component conventions, and existing Alpine state before editing.
 2. Confirm `knppy/ui` is installed. For initial setup run `composer require knppy/ui`, then `php artisan ui:install`.
-   It creates `components.json` (it fails when one exists unless `--force` is given) and overwrites
-   `resources/css/app.css` with the Tailwind v4 theme. Back up existing CSS first. The only base color is `neutral`
+   It creates `components.json` (it fails when one exists unless `--force` is given) and writes the Tailwind v4 theme
+   to `resources/css/app.css`. It asks before overwriting an existing `app.css`, and fails without interaction unless
+   `--force` is given. Back up existing CSS before using `--force`. The only base color is `neutral`
    (`--baseColor=neutral`).
 3. Check which components exist: look in `resources/views/components/ui` (the `aliases.ui` path in `components.json`).
    Run `php artisan ui:list` to see what the registry offers.
 4. Install missing components with `php artisan ui:add button dialog`. Registry dependencies are installed too, and
    missing Composer and npm packages are installed automatically (`--skip-packages` prints the commands instead).
-   Existing files are skipped unless `--overwrite` is given, so locally edited components are safe. Use
+   Existing files are skipped unless `--overwrite` is given, which only replaces the named components. Use
    `@namespace/name` to pick a non-default registry configured in `config/ui.php` or `components.json`.
 5. Interactive components depend on the `alpine` item, which installs `resources/js/ui.js` and `alpinejs`. Confirm
    `import './ui.js';` is in `resources/js/app.js` and that Vite compiles both `app.css` and `app.js`. The loader

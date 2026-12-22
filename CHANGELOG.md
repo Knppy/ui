@@ -13,6 +13,10 @@
 - Remove the `@uiScripts` directive, the `/ui/ui.js` route and the bundled `dist/ui.js`; import the generated `resources/js/ui.js` loader instead.
 - Remove the `ui-lang` publish tag.
 - Only publish the config file: the `ui` and `ui-config` tags remain.
+- Ask before `ui:install` overwrites an existing `app.css` (requires `--force` without interaction), and create `resources/css` when it is missing.
+- Resolve every component before `ui:add` writes files, so a failure leaves the project untouched.
+- Limit `ui:add --overwrite` to the named components; their dependencies are kept.
+- Reject registry items whose Composer or npm dependencies are not plain package names.
 
 ## [0.6.1](https://github.com/knppy/ui/commits/master/compare/0.6.0...0.6.1) - 2026-11-11
 

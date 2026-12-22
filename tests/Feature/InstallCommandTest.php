@@ -49,3 +49,51 @@ it('warns and prompts when the base color is unknown', function () {
 
     expect(File::get(base_path('components.json')))->toContain('"baseColor": "gray"');
 });
+
+it('asks before overwriting an existing app.css', function (string $answer, bool $kept) {
+    File::put(resource_path('css/app.css'), '/* mine */');
+
+    $this->artisan('ui:install', ['--baseColor' => 'zinc'])
+        ->expectsConfirmation('resources/css/app.css already exists. Overwrite it?', $answer)
+        ->assertSuccessful();
+
+    expect(File::get(resource_path('css/app.css')) === '/* mine */')->toBe($kept)
+        ->and(File::exists(base_path('components.json')))->toBeTrue();
+})->with([
+    'declined' => ['no', true],
+    'accepted' => ['yes', false],
+]);
+
+it('does not touch an existing app.css without --force when not interactive', function () {
+    File::put(resource_path('css/app.css'), '/* mine */');
+
+    $this->artisan('ui:install', ['--baseColor' => 'zinc', '--no-interaction' => true])
+        ->expectsOutputToContain('Use --force to overwrite it')
+        ->assertFailed();
+
+    expect(File::get(resource_path('css/app.css')))->toBe('/* mine */')
+        ->and(File::exists(base_path('components.json')))->toBeFalse();
+});
+
+it('overwrites an existing app.css with --force', function () {
+    File::put(resource_path('css/app.css'), '/* mine */');
+
+    $this->artisan('ui:install', ['--baseColor' => 'zinc', '--force' => true, '--no-interaction' => true])->assertSuccessful();
+
+    expect(File::get(resource_path('css/app.css')))->toContain(ColorScheme::ZINC->getAppCssVariables());
+});
+
+it('creates the css directory when it is missing', function () {
+    $project = temporaryPath('project');
+    File::ensureDirectoryExists($project);
+    $this->app->setBasePath($project);
+
+    try {
+        $this->artisan('ui:install', ['--baseColor' => 'zinc'])->assertSuccessful();
+
+        expect(File::exists($project.'/resources/css/app.css'))->toBeTrue()
+            ->and(File::exists($project.'/components.json'))->toBeTrue();
+    } finally {
+        File::deleteDirectory($project);
+    }
+});

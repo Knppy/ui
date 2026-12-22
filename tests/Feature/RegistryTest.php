@@ -41,7 +41,7 @@ it('lets components.json registries override the configured ones', function () {
 });
 
 it('resolves a local directory registry', function () {
-    $directory = sys_get_temp_dir().'/knppy-registry-'.uniqid();
+    $directory = temporaryPath('registry');
     File::ensureDirectoryExists($directory);
     File::put("{$directory}/button.json", json_encode(registryPayload('button'), JSON_THROW_ON_ERROR));
 
@@ -109,3 +109,32 @@ it('rejects registry files that escape the alias directory', function (string $p
 
     app(Registry::class)->resolve('button');
 })->with(['../evil.php', '/etc/passwd', 'a/../../evil.php'])->throws(RegistryException::class);
+
+it('rejects packages that are not plain package names', function (string $manager, string $package) {
+    Http::fake(['*' => Http::response(registryPayload('button', ['dependencies' => [$manager => [$package]]]))]);
+    config(['ui.fallback' => false]);
+
+    app(Registry::class)->resolve('button');
+})->with([
+    ['composer', '--working-dir=/x'],
+    ['composer', 'acme'],
+    ['composer', "acme/pkg\n"],
+    ['npm', '--prefix=/x'],
+    ['npm', 'https://evil.test/x.tgz'],
+    ['npm', '../local'],
+])->throws(RegistryException::class, 'is not allowed');
+
+it('accepts package names with constraints', function (string $manager, string $package) {
+    Http::fake(['*' => Http::response(registryPayload('button', ['dependencies' => [$manager => [$package]]]))]);
+
+    $item = app(Registry::class)->resolve('button');
+
+    expect([...$item->composerDependencies, ...$item->npmDependencies])->toBe([$package]);
+})->with([
+    ['composer', 'acme/pkg'],
+    ['composer', 'acme/pkg:^1.0 || ^2.0'],
+    ['composer', 'acme/pkg:dev-main'],
+    ['npm', 'alpinejs'],
+    ['npm', '@alpinejs/focus@^3.0'],
+    ['npm', 'alpinejs@latest'],
+]);
