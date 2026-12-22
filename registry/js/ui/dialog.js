@@ -31,6 +31,7 @@ const dialog = (open = false) => ({
             trigger.type = 'button';
         }
     },
+    // The focus trap on the content moves focus into the dialog.
     openDialog(trigger = null) {
         this.trigger = trigger;
         this.open = true;
@@ -42,8 +43,6 @@ const dialog = (open = false) => ({
                 this.$refs.content.querySelectorAll('button, fieldset, input, object, output, select, textarea')
                     .forEach((control) => control.setAttribute('form', control.getAttribute('form') || form.id));
             }
-
-            this.$refs.content?.focus();
         });
     },
     closeDialog() {
