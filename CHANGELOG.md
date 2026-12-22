@@ -1,6 +1,6 @@
 # Release Notes
 
-## [Unreleased](https://github.com/knppy/ui/compare/0.7.0...HEAD)
+## [Unreleased](https://github.com/knppy/ui/compare/0.7.1...HEAD)
 
 - Use the bundled registry for `@knppy` by default. Set `UI_REGISTRY_URL` to use a remote registry, with the bundled one as fallback.
 - Ask before `ui:install` overwrites an existing `app.css` (requires `--force` without interaction), and create `resources/css` when it is missing.
@@ -19,6 +19,21 @@
 - Clean up listeners and observers when components are removed from the page.
 - Add the missing `separator` dependency of `button-group`.
 - Reject registry items whose Composer or npm dependencies are not plain package names.
+
+## [0.7.1](https://github.com/knppy/ui/compare/0.7.0...0.7.1) - 2026-12-22
+
+<!-- Release notes generated using configuration in .github/release.yml at master -->
+### What's Changed
+
+#### Dependencies
+
+* Bump prettier from 3.10.1 to 3.10.3 by @dependabot[bot] in https://github.com/Knppy/ui/pull/15
+
+#### Other Changes
+
+* Activate menu items with Enter and Space by @michaelbeers in https://github.com/Knppy/ui/pull/23
+
+**Full Changelog**: https://github.com/Knppy/ui/compare/0.7.0...0.7.1
 
 ## [0.7.0](https://github.com/knppy/ui/compare/0.6.1...0.7.0) - 2026-12-22
 
