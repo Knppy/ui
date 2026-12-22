@@ -4,7 +4,7 @@
     role="menuitem"
     tabindex="{{ $disabled ? '-1' : '0' }}"
     x-init="registerSubTrigger($el)"
-    x-on:click="if (! @js($disabled)) openSub(true)"
+    x-on:click.stop="if (! @js($disabled)) openSub(true)"
     x-on:keydown.arrow-right.prevent.stop="if (! @js($disabled)) openSub(true)"
     x-bind:aria-expanded="open"
     x-bind:data-state="open ? 'open' : 'closed'"

@@ -13,6 +13,7 @@
 - Keep overlays nested in a dialog available to screen readers, and return focus to the trigger when a dialog closes.
 - Move focus to the first control (or `[autofocus]` element) when a dialog or drawer opens, instead of sometimes to the dialog itself.
 - Make menus and popovers usable with the keyboard inside a dialog, alert dialog, sheet or drawer, and return focus to the trigger when a popover closes with Escape.
+- Activate menu items with Enter and Space, and close the whole menu and return focus to its trigger when an item in a submenu is chosen.
 - Fix `select` and `combobox` picking the wrong option, or none, when used right after opening.
 - Add the `theme` item (`$store.theme`), and hide `x-cloak` elements in the generated `app.css`.
 - Clean up listeners and observers when components are removed from the page.

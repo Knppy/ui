@@ -12,6 +12,9 @@ const contextMenu = (open = false) => ({
     y: 0,
     releaseLayer: null,
     init() {
+        // A submenu has its own `open` and `trigger`, so keep using those of this menu.
+        this.closeMenu = this.closeMenu.bind(this);
+        this.isMenuOpen = this.isMenuOpen.bind(this);
         this.releaseLayer = trackLayer(this, 'open', () => this.closeMenu());
     },
     destroy() {
@@ -45,6 +48,9 @@ const contextMenu = (open = false) => ({
             this.positionContent();
             this.focusItem(this.content, 'first');
         });
+    },
+    isMenuOpen() {
+        return this.open;
     },
     closeMenu(restoreFocus = true) {
         if (!this.open) {

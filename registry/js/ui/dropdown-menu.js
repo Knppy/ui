@@ -10,6 +10,9 @@ const dropdownMenu = (open = false) => ({
     content: null,
     releaseLayer: null,
     init() {
+        // A submenu has its own `open` and `trigger`, so keep using those of this menu.
+        this.closeMenu = this.closeMenu.bind(this);
+        this.isMenuOpen = this.isMenuOpen.bind(this);
         this.releaseLayer = trackLayer(this, 'open', () => this.closeMenu());
     },
     destroy() {
@@ -29,6 +32,9 @@ const dropdownMenu = (open = false) => ({
     openMenu(focus = 'first') {
         this.open = true;
         this.$nextTick(() => this.focusItem(this.content, focus));
+    },
+    isMenuOpen() {
+        return this.open;
     },
     closeMenu(restoreFocus = true) {
         if (!this.open) {
