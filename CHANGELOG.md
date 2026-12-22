@@ -1,6 +1,6 @@
 # Release Notes
 
-## [Unreleased](https://github.com/knppy/ui/compare/0.6.1...HEAD)
+## [Unreleased](https://github.com/knppy/ui/compare/0.7.0...HEAD)
 
 - Use the bundled registry for `@knppy` by default. Set `UI_REGISTRY_URL` to use a remote registry, with the bundled one as fallback.
 - Ask before `ui:install` overwrites an existing `app.css` (requires `--force` without interaction), and create `resources/css` when it is missing.
@@ -18,6 +18,27 @@
 - Clean up listeners and observers when components are removed from the page.
 - Add the missing `separator` dependency of `button-group`.
 - Reject registry items whose Composer or npm dependencies are not plain package names.
+
+## [0.7.0](https://github.com/knppy/ui/compare/0.6.1...0.7.0) - 2026-12-22
+
+<!-- Release notes generated using configuration in .github/release.yml at master -->
+### What's Changed
+
+#### Dependencies
+
+* Bump prettier from 3.9.10 to 3.10.1 by @dependabot[bot] in https://github.com/Knppy/ui/pull/13
+* Bump stefanzweifel/changelog-updater-action from 1.12.0 to 1.13.3 by @dependabot[bot] in https://github.com/Knppy/ui/pull/14
+
+#### Other Changes
+
+* Make ui:install and ui:add safe for existing projects by @michaelbeers in https://github.com/Knppy/ui/pull/17
+* Use the bundled registry by default and require Laravel 12.9 by @michaelbeers in https://github.com/Knppy/ui/pull/18
+* Fix Tailwind v4 merging and overlay behavior, add browser tests by @michaelbeers in https://github.com/Knppy/ui/pull/19
+* Make menus and popovers usable inside dialogs by @michaelbeers in https://github.com/Knppy/ui/pull/21
+* Correct docs, remove skeleton leftovers and pin workflow actions by @michaelbeers in https://github.com/Knppy/ui/pull/20
+* Add chart component built on Unovis by @michaelbeers in https://github.com/Knppy/ui/pull/22
+
+**Full Changelog**: https://github.com/Knppy/ui/compare/0.6.1...0.7.0
 
 ## [0.6.1](https://github.com/knppy/ui/compare/0.6.0...0.6.1) - 2026-11-11
 
