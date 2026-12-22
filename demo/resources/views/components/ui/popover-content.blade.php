@@ -7,8 +7,10 @@
         x-cloak
         x-show="open"
         x-transition
+        x-init="registerContent($el)"
         x-anchor.{{ $position }}.offset.{{ $sideOffset }}="trigger"
-        x-on:click.outside="close()"
+        x-on:click.outside="close(false)"
+        x-on:keydown.tab="handleTab($event)"
         x-bind:data-state="open ? 'open' : 'closed'"
         data-side="{{ $side }}"
         data-align="{{ $align }}"
