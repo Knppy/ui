@@ -39,12 +39,7 @@ const drawer = (open = false, direction = 'bottom', dismissible = true) => ({
         this.open = true;
     },
     closeDrawer() {
-        if (!this.open) {
-            return;
-        }
-
         this.open = false;
-        this.$nextTick(() => this.trigger?.focus());
     },
     startDrag(event) {
         if (!this.dismissible || event.button !== 0) {
