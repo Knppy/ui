@@ -92,11 +92,23 @@ export function hideOutside(modal) {
  * Hide everything outside a modal for as long as a property is true, and let
  * focus move to the overlays that were teleported out of it.
  *
+ * Once the property is false again, focus goes back to the element that had it
+ * when the modal opened, or else to the component's `trigger`. The focus trap
+ * cannot do this: it would also take focus back from a nested overlay.
+ *
  * Call it from `init()` and call the returned function from `destroy()`.
  */
 export function trackModal(component, property, modal) {
     let restore = null;
     let content = null;
+    let opener = null;
+
+    const returnFocus = () => {
+        // A click does not focus a button in Safari, and the opener may be gone by now.
+        const usable = opener && opener !== document.body && opener.checkVisibility();
+
+        (usable ? opener : component.trigger)?.focus();
+    };
 
     const update = (open) => {
         restore?.();
@@ -113,7 +125,18 @@ export function trackModal(component, property, modal) {
     };
 
     // The content is teleported after `init()`, so wait for it when initially open.
-    component.$watch(property, update);
+    component.$watch(property, (open) => {
+        if (open) {
+            // The focus trap has not moved focus yet.
+            opener = document.activeElement;
+        }
+
+        update(open);
+
+        if (!open) {
+            component.$nextTick(returnFocus);
+        }
+    });
     component.$nextTick(() => update(component[property]));
 
     return () => update(false);

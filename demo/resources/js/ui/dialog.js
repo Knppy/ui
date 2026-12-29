@@ -46,12 +46,7 @@ const dialog = (open = false) => ({
         });
     },
     closeDialog() {
-        if (!this.open) {
-            return;
-        }
-
         this.open = false;
-        this.$nextTick(() => this.trigger?.focus());
     },
 });
 
